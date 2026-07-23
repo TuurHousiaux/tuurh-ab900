@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Train voor AB-900 met scenario-vragen, directe feedback en scores per examendomein." />
+  <meta name="theme-color" content="#071412" />
+  <title>AB-900 Oefentoets — tuurh.be</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/shared/navigation.js" type="module"></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhoud" data-i18n="skip">Ga naar de inhoud</a>
+
+  <tuurh-navigation>
+    <div class="language-switcher" slot="actions" role="group" aria-label="Taal">
+      <button type="button" data-language="nl" aria-pressed="true">NL</button>
+      <button type="button" data-language="fr" aria-pressed="false">FR</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+  </tuurh-navigation>
+
+  <main id="inhoud">
+    <section class="exam-shell" id="view-start" aria-labelledby="start-title">
+      <div class="ambient-grid" aria-hidden="true"></div>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="system-line"><span class="status-dot"></span><span data-i18n="system">Practice system online</span><b>03.03</b></p>
+          <p class="kicker" data-i18n="kicker">Copilot and Agent Administration Fundamentals</p>
+          <h1 id="start-title"><span>AB—900</span><em data-i18n="practiceTest">Oefentoets</em></h1>
+          <p class="hero-lede" data-i18n="intro">Test je kennis met realistische scenario’s over Microsoft 365-kernfuncties, Purview-governance en Copilot/agent-beheer.</p>
+          <div class="start-actions">
+            <button class="button button-primary" type="button" id="btn-start"><span data-i18n="start">Start de toets</span><b aria-hidden="true">→</b></button>
+            <a class="study-link" href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noreferrer"><span data-i18n="studyGuide">Officiële study guide</span> ↗</a>
+          </div>
+        </div>
+
+        <aside class="mission-panel" aria-label="Toetsopzet" data-i18n-aria="setup">
+          <div class="panel-head"><span data-i18n="session">Sessie</span><b>READY</b></div>
+          <p class="panel-number">AB</p>
+          <dl>
+            <div><dt data-i18n="questions">Vragen</dt><dd id="q-count">—</dd></div>
+            <div><dt data-i18n="format">Vorm</dt><dd data-i18n="formatValue">Meerkeuze</dd></div>
+            <div><dt data-i18n="feedback">Feedback</dt><dd data-i18n="feedbackValue">Direct</dd></div>
+            <div><dt data-i18n="report">Rapport</dt><dd data-i18n="reportValue">Per domein</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="domain-deck">
+        <div class="deck-head">
+          <span data-i18n="missionMap">Examendomeinen</span>
+          <span id="exam-meta">—</span>
+        </div>
+        <ul class="domain-chips" id="domain-chips"></ul>
+      </div>
+      <p class="fineprint" data-i18n="disclaimer">Onafhankelijke oefentoets, niet verbonden aan Microsoft.</p>
+    </section>
+
+    <section class="exam-shell exam-run is-hidden" id="view-quiz" aria-live="polite">
+      <div class="quiz-hud">
+        <div class="progress-meta">
+          <span id="progress-label">Vraag 1</span>
+          <span id="progress-domain">—</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><i id="progress-bar"></i></div>
+      </div>
+
+      <article class="question-card">
+        <div class="question-code"><span data-i18n="scenario">Scenario</span><b id="q-number">01</b></div>
+        <p class="question-topic" id="q-topic"></p>
+        <h2 id="q-stem"></h2>
+        <fieldset class="choices" id="q-choices"></fieldset>
+        <div class="question-actions">
+          <button class="button button-primary" type="button" id="btn-next" disabled><span data-i18n="next">Volgende</span><b aria-hidden="true">→</b></button>
+        </div>
+        <div class="explain is-hidden" id="q-explain" role="status"></div>
+      </article>
+    </section>
+
+    <section class="exam-shell exam-results is-hidden" id="view-results">
+      <p class="system-line"><span class="status-dot"></span><span data-i18n="analysisComplete">Analyse voltooid</span><b>RESULT</b></p>
+      <div class="score-hero">
+        <div>
+          <p class="score-label" data-i18n="totalScore">Totaalscore</p>
+          <p class="score-value"><span id="score-pct">0</span><small>%</small></p>
+          <p class="score-sub" id="score-fraction">0 / 0 correct</p>
+        </div>
+        <p class="score-verdict" id="score-verdict"></p>
+      </div>
+
+      <div class="results-grid">
+        <section aria-labelledby="domain-title">
+          <p class="section-code">01 / STATS</p>
+          <h2 id="domain-title" data-i18n="perDomain">Per examendomein</h2>
+          <p class="section-lede" data-i18n="domainLede">Begin bij je zwakste domein. Daar win je het snelst punten.</p>
+          <ul class="domain-bars" id="domain-bars"></ul>
+        </section>
+
+        <section aria-labelledby="plan-title">
+          <p class="section-code">02 / NEXT MOVE</p>
+          <h2 id="plan-title" data-i18n="improvePlan">Verbeterplan</h2>
+          <ol class="improve-list" id="improve-list"></ol>
+        </section>
+      </div>
+
+      <section class="missed" aria-labelledby="missed-title">
+        <p class="section-code">03 / REVIEW</p>
+        <h2 id="missed-title" data-i18n="missed">Gemiste vragen</h2>
+        <div id="missed-list"></div>
+      </section>
+
+      <div class="results-actions">
+        <button class="button button-primary" type="button" id="btn-retry"><span data-i18n="retry">Opnieuw</span><b aria-hidden="true">↻</b></button>
+        <a class="button button-secondary" href="/ms365/rbac-analyzer/"><span>RBAC Analyzer</span><b aria-hidden="true">→</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-wordmark" href="/">tuurh<span>.be</span></a>
+    <p data-i18n="footer">AB-900 oefentoets · geen officiële examenvragen</p>
+    <small>© <span data-year></span> Tuur Housiaux</small>
+  </footer>
+</body>
+</html>
